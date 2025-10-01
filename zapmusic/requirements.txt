@@ -1,0 +1,7 @@
+django
+jinja2
+django-allauth
+pyjwt==1.7.1
+requests
+cryptography
+mysql-connector-python

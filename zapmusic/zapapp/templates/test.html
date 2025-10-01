@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resizable Split Screen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px; /* Default Sidebar Width */
+            min-width: 150px;
+            max-width: 400px;
+            background-color: #181818;
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .menu {
+            list-style: none;
+        }
+
+        .menu li {
+            margin-bottom: 15px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .menu a:hover {
+            color: #1db954;
+        }
+
+        /* Resizer (Draggable Bar) */
+        .resizer {
+            width: 5px;
+            cursor: ew-resize;
+            background-color: #333;
+            position: relative;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            background-color: #282828;
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .header {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">Spotify</div>
+        <ul class="menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Search</a></li>
+            <li><a href="#">Your Library</a></li>
+            <li><a href="#">Playlists</a></li>
+            <li><a href="#">Liked Songs</a></li>
+        </ul>
+    </div>
+
+    <!-- Draggable Resizer -->
+    <div class="resizer" id="resizer"></div>
+
+    <div class="main-content">
+        <div class="header">Welcome to Spotify Clone</div>
+        <p>Main content goes here...</p>
+    </div>
+
+    <script>
+        const resizer = document.getElementById('resizer');
+        const sidebar = document.querySelector('.sidebar');
+        let isResizing = false;
+
+        resizer.addEventListener('mousedown', (event) => {
+            isResizing = true;
+            document.addEventListener('mousemove', resizeSidebar);
+            document.addEventListener('mouseup', stopResizing);
+        });
+
+        function resizeSidebar(event) {
+            if (isResizing) {
+                let newWidth = event.clientX;
+                if (newWidth > 150 && newWidth < 400) { // Set Min & Max Width
+                    sidebar.style.width = newWidth + 'px';
+                }
+            }
+        }
+
+        function stopResizing() {
+            isResizing = false;
+            document.removeEventListener('mousemove', resizeSidebar);
+            document.removeEventListener('mouseup', stopResizing);
+        }
+    </script>
+
+</body>
+</html>

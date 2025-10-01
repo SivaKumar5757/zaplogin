@@ -1,0 +1,28 @@
+{% extends "logintemplate.html" %}
+{% load socialaccount %}
+{% load static %}
+{% block content %}
+<style>
+    input{
+        margin-bottom: 20px;
+    }
+    .cent2{
+        margin-top: 50px;
+    }
+</style>
+<form method="POST" class="form">
+    <div class="center">    
+        <a href="{% url 'login' %}" class="back"><img src="{% static 'images/back.png' %}" alt="Back" width="50px" height="25px"></a>
+        <a href="{% url 'guest' %}"><img src="{% static 'images/brand.png' %}" alt="Zap Music Logo" class="brand" title="Zap Music"></a>
+        <h2 style="font-size: 20px;">Reset Your Password</h2>
+    </div>
+    {% csrf_token %}
+    <label for="email">Email:</label>
+    <input type="email" name="email" required>
+    <button type="submit" class="submit_btn">Send Code</button>
+    <p class="redfont cent2 logfoot">This site is protected by <span><a href="httpa://zaptian.com">Zaptian</a></span>
+    </p>
+    <p class="redfont norcent logfoot"><span><a href="httpa://zaptian.com">Privacy Policy</a></span> and <span><a href="httpa://zaptian.com">Terms and Condition</a></span>.</p>    
+</form>
+{% endblock %}
+

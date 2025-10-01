@@ -1,0 +1,33 @@
+CATEGORY = {
+      "Music": {"color": "#213555", "img": "category1.png", "href": "/explore/tamil"},
+    "Artist": {"color": "#BF0B72", "img": "category18.png", "href": "/artist"},
+    "Radio": {"color": "#006A67", "img": "category2.png", "href": "/radio"},
+    "Listener": {"color": "#E6881F", "img": "category3.png", "href": "/user"},
+}
+
+EXPLORE = {
+    "Tamil": {"color": "#B8003C", "img": "category1.png", "href": "/explore/tamil"},
+    "English": {"color": "#0F4F7F", "img": "category2.png", "href": "/explore/english"},
+    "Trending": {"color": "#6358A8", "img": "category3.png", "href": "/explore/trending"},
+    "Rock": {"color": "#0F9C5D", "img": "category4.png", "href": "/explore/rock"},
+    "Hip-Hop": {"color": "#002775", "img": "category6.png", "href": "/explore/hip-hop"},
+    "Classical": {"color": "#B76F1F", "img": "category5.png", "href": "/explore/classical"},
+    "Pop": {"color": "#8A126E", "img": "category7.png", "href": "/explore/pop"},
+    "Jazz": {"color": "#586797", "img": "category8.png", "href": "/explore/jazz"},
+    "Instrumental": {"color": "#4C902E", "img": "category11.png", "href": "/explore/instrumental"},
+    "Lo-Fi": {"color": "#3C2E7F", "img": "category10.png", "href": "/explore/lo-fi"},
+    "Devotional": {"color": "#788B9B", "img": "category12.png", "href": "/explore/devotional"},
+    "Electronic": {"color": "#A12222", "img": "category13.png", "href": "/explore/electronic"},
+    "Melody": {"color": "#B62854", "img": "category15.png", "href": "/explore/melody"},
+    "Indie": {"color": "#6E4A29", "img": "category14.png", "href": "/explore/indie"},
+    "Blues": {"color": "#2C5E96", "img": "category17.png", "href": "/explore/blues"},
+    "Retro": {"color": "#005852", "img": "category16.png", "href": "/explore/retro"},
+    "Chill": {"color": "#213555", "img": "category19.png", "href": "/explore/chill"},
+    "Folk": {"color": "#0E9A5E", "img": "category21.png", "href": "/explore/folk"},
+    "Party": {"color": "#C44E34", "img": "category20.png", "href": "/explore/party"},
+    "Workout": {"color": "#C80062", "img": "category18.png", "href": "/explore/workout"},
+    "Fusion": {"color": "#3F48A6", "img": "category22.png", "href": "/explore/fusion"},
+    "EDM": {"color": "#D0811F", "img": "category9.png", "href": "/explore/edm"},
+    "Acoustic": {"color": "#8A126E", "img": "category24.png", "href": "/explore/acoustic"},
+    "Live": {"color": "#B8003C", "img": "category25.png", "href": "/explore/live"},
+}

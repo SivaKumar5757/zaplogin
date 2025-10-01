@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Zaptian Web Development">
+    <meta name="robots" content="index, follow">
+    <link rel="shortcut icon" href="{% static 'images/favicon.png' %}" type="image/png">
+    <link rel="shortcut icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'css/guesttemplate.css' %}">
+    <title>{% block title %}{% endblock %}</title>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+    <nav class="navbar">
+            <div class="navdiv"><a href="{% url 'guest' %}"><img src="{% static 'images/brand.png' %}" alt="Zap Music Logo" class="brand" title="Zap Music"></a>
+            <form id="searchForm">
+                <button type="submit" class="searchbutton"><img src="{% static 'images/search.png' %}" alt="lens icon" width="27px" height="27px"></button>
+                <input type="text" id="searchInput" placeholder="What you like to hear?" autocomplete="off" 
+                autocorrect="off" 
+                autocapitalize="off" 
+                spellcheck="false">
+                 <button class="searchbutton clearall"><img src="{% static 'images/cross.png' %}" alt="lens icon" width="27px" height="27px"></button>
+            </form>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{% url 'login' %}">Trending</a></li>
+                <li><a href="{% url 'signup' step=1 %}">Support</a></li>
+                <li><a href="{% url 'login' %}">Log in</a></li>
+                <li><a href="{% url 'signup' step=1 %}">Sign up</a></li>
+            </ul>
+            <div class="searchicon"> <img src="{% static 'images/search.png' %}" alt="Search Icon" width="27px" height="27px"></div>
+            <div class="menubar"><img src="{% static 'images/menu.png' %}" alt="Menu Icon" width="30px" height="30px"></div>
+    </nav>
+    <script src="{% static 'js/guesttemplate.js' %}"></script>
+    {% block content %}
+    {% endblock %}
+    
+</body>
+</html>

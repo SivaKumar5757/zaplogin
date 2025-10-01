@@ -1,0 +1,29 @@
+{% extends "logintemplate.html" %}
+{% load socialaccount %}
+{% load static %}
+{% block content %}
+<style>
+    input{
+        margin-bottom: 20px;
+    }
+    .cent2{
+        margin: 0px;
+    }
+</style>
+<form method="POST" class="form">
+    <div class="center">    
+        <a href="{% url 'guest' %}" class="back"><img src="{% static 'images/back.png' %}" alt="Back" width="50px" height="25px"></a>
+        <a href="{% url 'guest' %}"><img src="{% static 'images/brand.png' %}" alt="Zap Music Logo" class="brand" title="Zap Music"></a>
+        <h2 style="font-size: 20px;">Sign up with Zap Music</h2>
+    </div>
+    {% csrf_token %}
+    <label for="{{ form.email.id_for_label }}">Enter your email</label>
+    {{ form.email }}
+    <button type="submit" class="submit_btn">Next</button>
+    <a class="google" href="{% provider_login_url 'google' %}"><span class="google_span"><img src="{% static 'images/google.png' %}" alt="Google Icon" width="20px" height="20px"></span> Continue with Google</a>
+    <p class="forgotpass cent"><span>Already have an account? </span><a href="{% url 'login' %}"> Log in</a><p>
+        <p class="redfont cent2 logfoot">This site is protected by <span><a href="httpa://zaptian.com">Zaptian</a></span>
+        </p>
+        <p class="redfont norcent logfoot"><span><a href="httpa://zaptian.com">Privacy Policy</a></span> and <span><a href="httpa://zaptian.com">Terms and Condition</a></span>.</p>    
+</form>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Zaptian Web Development">
+    <meta name="robots" content="index, follow">
+    <link rel="shortcut icon" href="{% static 'images/favicon.png' %}" type="image/png">
+    <link rel="shortcut icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'css/template.css' %}">
+    <title>{% block title %}{% endblock %}</title>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+    <nav class="navbar">
+            <div class="navdiv"><a href="{% url 'guest' %}"><img src="{% static 'images/brand.png' %}" alt="Zap Music Logo" class="brand" title="Zap Music"></a>
+            <form id="searchForm">
+                <button type="submit" class="searchbutton"><img src="{% static 'images/search.png' %}" alt="lens icon" width="27px" height="27px"></button>
+                <input type="text" id="searchInput" placeholder="What you like to hear?" required autocomplete="off" 
+                autocorrect="off" 
+                autocapitalize="off" 
+                spellcheck="false">
+                <button class="searchbutton clearall"><img src="{% static 'images/cross.png' %}" alt="lens icon" width="27px" height="27px"></button>
+            </form>
+            </div>
+            <ul class="nav-links">
+                <li class="usermenu1"><a href="#">Your Library</a></li>
+                <li class="usermenu1"><a href="#">Party</a></li>
+                <li class="usermenu1"><a href="{% url 'explore' %}">Explore</a></li>
+                <li class="usermenu"><a href="#">Account</a></li>
+                <li class="usermenu" ><a href="#">Profile</a></li>
+                <li class="usermenu" ><a href="#">Settings</a></li>
+                <li class="usermenu" ><a href="{% url 'logout' %}">Log out</a></li>
+            </ul>
+            <div class="searchicon"> <img src="{% static 'images/search.png' %}" alt="Search Icon" width="27px" height="27px"></div>
+            <div class="menubar"> 
+                {% if user.profile_picture %}
+                <img class="profile_picture" src="{{ user.profile_picture }}" alt="Profile Picture" width="40px" height="40px">
+                {% else %}            
+                <img class="profile_picture" src="{% static 'images/defaultpic.png' %}" alt="Profile Picture" width="40px" height="40px">
+                {% endif %}
+            </div>
+    </nav>
+    <script src="{% static 'js/template.js' %}"></script>
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

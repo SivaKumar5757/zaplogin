@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zapmusic Password Reset OTP</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 20px auto; padding: 20px; background: #ffffff; border-radius: 8px; text-align: center; }
+        .header { font-size: 22px; font-weight: bold; margin-bottom: 20px; color: #333; }
+        .otp-box { font-size: 28px; font-weight: bold; background: #35d779; color: #000000; padding: 10px 20px; display: inline-block; border-radius: 5px; }
+        .message { margin-top: 20px; font-size: 16px; color: #555; }
+        .footer { margin-top: 30px; font-size: 14px; color: #888; }
+        .footer a { color: #007BFF; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">Your Password Reset Code for Zapmusic</div>
+        <p class="otp-box">{{ otp }}</p>
+        <p class="message">
+            This OTP is required to reset your password for your Zapmusic account. It is valid for a limited time, so please use it promptly. For security reasons, do not share this OTP with anyone.
+        </p>
+        <p class="message">
+            If you did not request this password reset, please ignore this email or contact a Zaptian immediately for assistance.
+        </p>
+        <div class="footer">
+            <p>Need help? Contact a Zaptian at <a href="mailto:support@zaptian.com">support@zaptian.com</a></p>
+            <p>Best regards,<br>Zapmusic Team</p>
+            <p><a href="https://zapmusic.zaptian.com">Visit our website</a></p>
+            <p><a href="https://zapmusic.zaptian.com/privacy-policy">Privacy Policy</a> | <a href="https://zapmusic.zaptian.com/terms-of-service">Terms of Service</a></p>
+            <p>&copy; 2025 Zapmusic. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

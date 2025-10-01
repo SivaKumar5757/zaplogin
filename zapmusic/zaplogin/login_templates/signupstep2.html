@@ -1,0 +1,84 @@
+{% extends "logintemplate.html" %}
+{% load socialaccount %}
+{% load static %}
+{% block content %}
+<style>
+    input{
+        margin-bottom: 20px;
+    }
+    .cent2{
+        margin-top: 50px;
+    }
+</style>
+<form method="POST" class="form">
+    <div class="center">    
+        <a href="{% url 'signup' step=1 %}" class="back"><img src="{% static 'images/back.png' %}" alt="Back" width="50px" height="25px"></a>
+        <a href="{% url 'guest' %}"><img src="{% static 'images/brand.png' %}" alt="Zap Music Logo" class="brand" title="Zap Music"></a>
+        <h2 style="font-size: 20px;">Sign up with Zap Music</h2>
+    </div>
+    {% csrf_token %}
+    <label for="{{ form.name.id_for_label }}">Enter your name</label>
+    {{ form.name }}
+    <button type="submit" class="submit_btn">Next</button>
+        <p class="redfont cent2 logfoot">This site is protected by <span><a href="httpa://zaptian.com">Zaptian</a></span>
+        </p>
+        <p class="redfont norcent logfoot"><span><a href="httpa://zaptian.com">Privacy Policy</a></span> and <span><a href="httpa://zaptian.com">Terms and Condition</a></span>.</p>    
+</form>
+{% endblock %}
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ul.messages {
+    list-style-type: none;
+    padding: 0;
+}
+
+ul.messages .message {
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid;
+    border-radius: 5px;
+}
+
+ul.messages .success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+ul.messages .error {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+ul.messages .info {
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+    color: #0c5460;
+}
+
+    </style>
+</head>
+<body>
+    <form method="POST">
+    {% csrf_token %}
+    <label for="{{ form.name.id_for_label }}">Name:</label>
+    {{ form.name }}
+        <button type="submit">Next</button>
+    <a href="{% url 'signup' step=1 %}"><button type="button">Back</button></a>
+
+</form>
+{% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li class="message {{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+</body>
+</html> -->

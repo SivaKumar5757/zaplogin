@@ -1,0 +1,80 @@
+{% extends "logintemplate.html" %}
+{% load socialaccount %}
+{% load static %}
+{% block content %}
+<style>
+        #id_password{
+            margin-bottom: 30px;
+        }
+    #id_confirm_password{
+        margin-bottom: 20px;
+    }
+    .cent2{
+        margin-top: 50px;
+    }
+    .password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 30px; /* Space for the eye icon */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 15px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 18px;
+}
+
+</style>
+<form method="POST" class="form">
+    <div class="center">    
+        <a href="{% url 'signup' step=2 %}" class="back"><img src="{% static 'images/back.png' %}" alt="Back" width="50px" height="25px"></a>
+        <a href="{% url 'guest' %}"><img src="{% static 'images/brand.png' %}" alt="Zap Music Logo" class="brand" title="Zap Music"></a>
+        <h2 style="font-size: 20px;">Sign up with Zap Music</h2>
+    </div>
+    {% csrf_token %}
+    <label for="{{ form.password.id_for_label }}">Password</label>
+    <div class="password-wrapper">
+        {{ form.password }}
+        <span class="toggle-password" data-target="{{ form.password.id_for_label }}">👁️</span>
+    </div>
+    
+    <label for="{{ form.confirm_password.id_for_label }}">Confirm Password</label>
+    <div class="password-wrapper">
+        {{ form.confirm_password }}
+        <span class="toggle-password" data-target="{{ form.confirm_password.id_for_label }}">👁️</span>
+    </div>
+    
+
+    <button type="submit" class="submit_btn">Sign Up</button>
+        <p class="redfont cent2 logfoot">This site is protected by <span><a href="httpa://zaptian.com">Zaptian</a></span>
+        </p>
+        <p class="redfont norcent logfoot"><span><a href="httpa://zaptian.com">Privacy Policy</a></span> and <span><a href="httpa://zaptian.com">Terms and Condition</a></span>.</p>    
+</form>
+<script>
+ document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".toggle-password").forEach(button => {
+        button.addEventListener("click", function () {
+            let targetId = this.getAttribute("data-target");
+            let passwordInput = document.getElementById(targetId);
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                this.textContent = "🙈";  // Change to closed-eye icon
+            } else {
+                passwordInput.type = "password";
+                this.textContent = "👁️";  // Back to eye icon
+            }
+        });
+    });
+});
+
+</script>
+{% endblock %}

@@ -1,0 +1,248 @@
+{% load static %}
+{% load socialaccount %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    {% block extra_css %}{% endblock %}    
+    <style>
+        .messages{
+            position: absolute;
+            width: 300px;
+            height: 100px;
+    top: -15px;
+        }
+        ul.messages {
+    list-style-type: none;
+    padding: 0;
+}
+.close-error{
+    border: none;
+    background-color: transparent;
+    position: absolute;
+    top: 10px;
+    right: -20px;
+    font-size: 20px;
+    color: #fff;
+}
+
+ul.messages .message {
+    padding: 10px;
+    margin: 5px 0;
+}
+
+ul.messages .error {
+    background-color: #ff0015;
+    border-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    width: 300px;
+    height: 40px;
+}
+body{
+    background-color: #181818;
+    display: flex;
+    align-items: start;
+    justify-content: center;
+    height: 100%;
+    min-height: fit-content;
+    min-height: fit-content;
+    -webkit-tap-highlight-color: transparent;
+    width: 100%;
+    margin: 0px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;    -webkit-tap-highlight-color: transparent;
+
+}
+
+
+.form{
+    color: #fff;
+    padding: 20px 30px;
+    background-color: #000;
+    margin-top: 80px;
+    margin-bottom: 20px;
+    border-top: 3px solid #fff;
+    width: calc(100% - 60px);
+    max-width: 500px;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.brand{
+    height: 70px;
+    width: 150px;
+}
+.center{
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+h2{
+    padding: 0px;
+    margin: 5px 0px 50px 0px;
+}
+body::-webkit-scrollbar {
+    width: 5px;
+  }
+  
+  body::-webkit-scrollbar-track {
+    background: #213555;
+  }
+  
+  body::-webkit-scrollbar-thumb {
+    background: #ffffff;
+  }
+  
+  body::-webkit-scrollbar-thumb:hover {
+    background: #38b0ff;
+  }
+input{
+    padding: 10px;
+    border: 2px solid #888888;
+    background-color: #000;
+    color: #fff;
+    outline: none;
+    border-radius: 0px;
+    height: 30px;
+    width: calc(100% - 20px);
+    transition: border 0.3s ease;
+    margin-bottom: 30px;
+}
+#id_password{
+    margin-bottom: 5px;
+}
+input:focus{
+    border-color: #fff;
+}
+label{
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+a{
+    color: #fff;
+}
+span{
+    color: #9a9a9a;
+}
+.back{
+    position: absolute;
+    top: 45px;
+    left: 30px;
+}
+.google{
+    margin-top: 10px;
+    text-decoration: none;
+    padding: 15px 10px;
+    width: calc(100% - 20px);
+    display: flex;
+    align-items: center;
+    position: relative;
+    justify-content: center;
+    border: 2px solid #888888;
+    font-weight: bold;
+    font-size: 16px;
+    transition: border 0.3s ease;
+
+}
+.google:hover{
+    border: 2px solid #fff;
+}
+.google_span{
+    position: absolute;
+    left: 20px;
+    top: 14px;
+}
+
+.submit_btn{
+    border: none;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    height: 50px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    transition: background-color color 0.3s ease;
+}
+.submit_btn:hover{
+    background-color: #333;
+    color: #fff;
+}
+.forgotpass{
+    font-size: 15px;
+}
+.redfont{
+    font-size: 14px;
+}
+.cent{
+    margin-top: 30px;
+    text-align: center;
+}
+.cent2{
+    margin: 30px 0px 5px 0px;
+    text-align: center;
+}
+.logfoot{
+    color: #888888;
+}
+.logfoot a{
+    color: #fff;
+}
+.norcent{
+    text-align: center;
+    margin: 0;
+}
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 30px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 18px;
+}
+
+    </style>
+</head>
+<body>
+    {% block content %}
+    {% endblock %}
+{% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li class="message {{ message.tags }}">{{ message }}</li>
+            <button class="close-error"><img src="{% static 'images/cross.png' %}" alt="cross icon" height="25px" width="25px"></button>
+        {% endfor %}
+    </ul>
+{% endif %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".close-error").forEach(button => {
+        button.addEventListener("click", function () {
+            this.parentElement.style.display = "none";
+        });
+    });
+});
+
+
+
+</script>
+</body>
+</html>
+
